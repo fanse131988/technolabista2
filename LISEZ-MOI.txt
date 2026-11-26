@@ -1,0 +1,41 @@
+========================================================================
+  TechnoLAB-ISTA — SITE OFFICIEL
+  Institut Supérieur de Technologies Appliquées — Bamako, Mali
+========================================================================
+
+LE SITE
+  Tout le site tient dans un seul fichier : index.html.
+  Il s'ouvre par un simple double-clic et fonctionne sans internet
+  (textes et photos d'origine intégrés au fichier).
+
+MODIFIER LE SITE — SANS AUCUNE CONNAISSANCE TECHNIQUE
+  1. Ouvrez  #admin-pro  (ou Ctrl + Maj + A, ou le bouton « Modifier le
+     site » en bas à droite).
+  2. Choisissez votre mot de passe la première fois, puis entrez-le.
+  3. Cliquez sur les textes pour les modifier, survolez les photos pour
+     les remplacer, utilisez les boutons « + Ajouter… ».
+  4. Cliquez sur « PUBLIER LES MODIFICATIONS » : tout le monde voit la
+     nouvelle version (tous les navigateurs, tous les téléphones).
+
+  Rien à installer, aucun compte Firebase/Supabase, aucune clé à copier.
+  Le détail se trouve dans GUIDE-DEPLOIEMENT.txt (3 étapes).
+
+AFFICHAGE GARANTI SUR TOUS LES NAVIGATEURS
+  Firefox, Chrome, Microsoft Edge, Safari (iPhone/iPad/Mac) :
+  le contenu est visible immédiatement, sans animation bloquante.
+  La section « Annonces — À la une » de l'accueil est écrite dans le
+  fichier et ne dépend d'aucun script.
+
+INTERFACES DISPONIBLES
+  #admin-pro   édition visuelle (usage quotidien)
+  #console     console avancée conservée (dépannage, réglages)
+  #admin       toute première console (historique)
+
+FICHIERS
+  index.html                      le site
+  netlify.toml, package.json      réglages pour la mise en ligne
+  netlify/functions/site-data.js  mémoire du site (textes + photos)
+  serveur-local.js                serveur pour tester sur son ordinateur
+  GUIDE-DEPLOIEMENT.txt           mise en ligne + utilisation
+  sync.js, apply.js, router.js, visual_editor.js   code (déjà intégré)
+========================================================================

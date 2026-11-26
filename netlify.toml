@@ -1,22 +1,44 @@
-# Configuration Netlify — TechnoLAB-ISTA
-# Site = un seul fichier index.html, aucune compilation nécessaire.
+# ===========================================================================
+#  TechnoLAB-ISTA — configuration Netlify
+#  Le site = un seul fichier index.html (aucune compilation).
+#  Les fonctions serverless gardent le contenu et les photos : gratuit,
+#  sans compte externe, sans clé à copier.
+# ===========================================================================
 [build]
   publish = "."
   command = ""
+  functions = "netlify/functions"
 
 [build.environment]
   NODE_VERSION = "20"
 
-# Console d'administration : /admin sert le site (qui ouvre la console) au lieu d'une 404.
-# (une seule règle suffit : elle couvre aussi /admin/)
+# --- adresses courtes et stables utilisées par le site ---
+[[redirects]]
+  from = "/api/site-data"
+  to = "/.netlify/functions/site-data"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/site-data/*"
+  to = "/.netlify/functions/site-data"
+  status = 200
+  force = true
+
+# --- la console d'administration ---
 [[redirects]]
   from = "/admin"
   to = "/index.html"
   status = 200
 
-# Le contenu est mis à jour depuis la console : pas de cache long sur la page
+# --- la page principale ne doit jamais rester en cache (contenu vivant) ---
 [[headers]]
   for = "/index.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"

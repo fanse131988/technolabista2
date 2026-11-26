@@ -1,0 +1,9 @@
+{
+  "name": "technolab-ista-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site TechnoLAB-ISTA — contenu modifiable sans compte externe",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
