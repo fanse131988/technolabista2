@@ -111,7 +111,7 @@
 
     /* listes */
     var coll = pub.collections || {};
-    ['news', 'events', 'services', 'actus', 'photos', 'videos', 'gallery'].forEach(function (k) {
+    ['news', 'events', 'services', 'actus', 'photos', 'videos', 'gallery', 'rubriques'].forEach(function (k) {
       if (coll[k] && coll[k].length) base[k] = coll[k].slice();
     });
     /* les ajouts de l'ancien éditeur visuel restent visibles */
@@ -182,6 +182,8 @@
       social: data.social || [],
       gallery: data.gallery || [],
       services: data.services || [],
+      videos: data.videos || [],
+      rubriques: data.rubriques || [],
       texts: texts,
       textsByPage: data.pages || {},
       images: images,
@@ -289,7 +291,21 @@
     '  padding:12px 14px;margin-bottom:10px;background:#fbfcfd;}',
     '.con-item .pic{width:76px;height:62px;flex:0 0 76px;border-radius:8px;overflow:hidden;background:#0f2a44;',
     '  display:flex;align-items:center;justify-content:center;color:#da9d3c;font-size:20px;}',
-    '.con-item .pic img{width:100%;height:100%;object-fit:cover;}',
+    '.con-item .pic img{width:100%;height:100%;object-fit:cover;display:block;}',
+    /* galerie : vraies vignettes, assez grandes pour reconnaître la photo */
+    '.con-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}',
+    '.con-thumb{background:#fff;border:1px solid #e6ebf1;border-radius:12px;overflow:hidden;',
+    '  display:flex;flex-direction:column;}',
+    '.con-thumb .ph{position:relative;aspect-ratio:4/3;background:#eef1f5;display:flex;align-items:center;',
+    '  justify-content:center;overflow:hidden;}',
+    '.con-thumb .ph img{width:100%;height:100%;object-fit:cover;display:block;}',
+    '.con-thumb .ph .none{font-size:12px;color:#8b9aa8;text-align:center;padding:10px;}',
+    '.con-thumb .meta{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1;}',
+    '.con-thumb .meta b{font-size:13px;color:#0f2a44;line-height:1.35;}',
+    '.con-thumb .meta small{color:#6b7c8d;font-size:11.5px;}',
+    '.con-thumb .ops{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap;}',
+    '.con-thumb .ops button{flex:1;min-width:0;}',
+    '.con-thumb .ops .mv{flex:0 0 40px;}',
     '.con-item .txt{flex:1;min-width:0;}',
     '.con-item .txt b{display:block;font-size:13.5px;color:#0f2a44;}',
     '.con-item .txt small{color:#6b7c8d;font-size:11.5px;}',
@@ -370,7 +386,7 @@
       list: function () { return CON.data.gallery; }, listName: 'photo',
       itemTitle: function (it) { return it.cap || it.title || '(sans légende)'; },
       fields: [
-        { k: 'image', label: 'La photo', type: 'image' },
+        { k: 'img', label: 'La photo', type: 'image' },
         { k: 'cap', label: 'Légende', ph: 'Remise de diplômes 2026' },
         { k: 'cat', label: 'Catégorie (facultatif)', ph: 'Vie du campus' }
       ] },
@@ -382,6 +398,23 @@
         { k: 'title', label: 'Intitulé', ph: 'Rentrée académique 2026-2027' },
         { k: 'meta', label: 'Lieu / heure', ph: 'Cérémonie • 09:00 • Campus ACI 2000' },
         { k: 'desc', label: 'Détail (facultatif)', type: 'textarea' }
+      ] },
+    { id: 'rubriques', label: 'Rubriques', icon: 'layout', render: screenRubriques,
+      list: function () { return CON.data.rubriques; }, listName: 'rubrique',
+      itemTitle: function (it) { return it.title || it.anchor || '(sans titre)'; },
+      fields: [
+        { k: 'title', label: 'Titre de la rubrique', ph: 'Nos partenaires' },
+        { k: 'text', label: 'Texte (facultatif)', type: 'textarea', ph: 'Quelques mots présentant la rubrique.' },
+        { k: 'image', label: 'Photo (facultatif)', type: 'image' },
+        { k: 'pages', label: 'Afficher sur quelles pages', type: 'pages' }
+      ] },
+    { id: 'videos', label: 'Vidéos', icon: 'play', render: screenVideos,
+      list: function () { return CON.data.videos; }, listName: 'vidéo',
+      itemTitle: function (it) { return it.title || '(sans titre)'; },
+      fields: [
+        { k: 'link', label: 'Lien de la vidéo (YouTube)', ph: 'https://www.youtube.com/watch?v=…' },
+        { k: 'title', label: 'Titre affiché', ph: 'Remise de diplômes 2026' },
+        { k: 'badge', label: 'Étiquette (facultatif)', ph: 'Cérémonie • Juin 2026' }
       ] },
     { id: 'pages', label: 'Textes des pages', icon: 'doc', render: screenPages },
     { id: 'contact', label: 'Coordonnées', icon: 'phone', render: screenContact },
@@ -397,6 +430,8 @@
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>',
     doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/>',
     phone: '<path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 6 3-6 3z"/>',
+    layout: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/>',
     cog: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L6 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1z"/>'
   };
   function icon(name) {
@@ -419,6 +454,8 @@
       '<div><b>' + nb('services') + '</b><small>services</small></div>' +
       '<div><b>' + nb('events') + '</b><small>dates à l’agenda</small></div>' +
       '<div><b>' + nb('gallery') + '</b><small>photos</small></div>' +
+      '<div><b>' + nb('videos') + '</b><small>vidéos</small></div>' +
+      '<div><b>' + nb('rubriques') + '</b><small>rubriques</small></div>' +
       '</div></div>' +
 
       '<div class="con-card"><h2>État du site</h2>' +
@@ -437,6 +474,8 @@
       '<button class="con-btn" data-go="news">Ajouter une actualité</button>' +
       '<button class="con-btn" data-go="services">Ajouter un service / une formation</button>' +
       '<button class="con-btn" data-go="photos">Ajouter une photo</button>' +
+      '<button class="con-btn" data-go="videos">Ajouter une vidéo</button>' +
+      '<button class="con-btn" data-go="rubriques">Créer une rubrique</button>' +
       '<button class="con-btn" data-go="agenda">Ajouter une date à l’agenda</button>' +
       '<button class="con-btn" data-go="pages">Modifier les textes des pages</button>' +
       '</div></div>' +
@@ -560,16 +599,120 @@
   }
 
   /* ------------------------------------------------------------------ PHOTOS */
-  function screenPhotos() {
+  function galleryList() {
     CON.data.gallery = CON.data.gallery || [];
-    return listScreen(screenById('photos'), {
-      heading: 'Photos',
-      help: 'Les photos sont automatiquement réduites (max 1600 px) avant l’envoi : elles restent légères et rapides à afficher.',
-      addLabel: 'Ajouter une photo',
-      title: function (it) { return it.cap || it.title || '(sans légende)'; },
-      meta: function (it) { return it.cat || ''; },
-      desc: function () { return ''; }
-    });
+    return CON.data.gallery;
+  }
+
+  function screenPhotos() {
+    var list = galleryList();
+    var thumbs = list.length ? list.map(function (g, i) {
+      var src = g.img || g.image || g.src || '';
+      return '<div class="con-thumb" data-i="' + i + '">' +
+        '<div class="ph">' + (src
+          ? '<img src="' + esc(src) + '" alt="' + esc(g.cap || '') + '">'
+          : '<span class="none">Aucune image<br>(cliquez sur Modifier)</span>') + '</div>' +
+        '<div class="meta"><b>' + esc(g.cap || '(sans légende)') + '</b>' +
+        '<small>' + esc(g.cat || '') + '</small></div>' +
+        '<div class="ops">' +
+        '<button class="con-btn sm mv" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+        '<button class="con-btn sm mv" data-down="' + i + '"' + (i === list.length - 1 ? ' disabled' : '') + '>▼</button>' +
+        '<button class="con-btn sm" data-edit="' + i + '">Modifier</button>' +
+        '<button class="con-btn sm danger" data-del="' + i + '">Suppr.</button>' +
+        '</div></div>';
+    }).join('') : '<div class="con-empty">Aucune photo pour le moment.<br>Cliquez sur « Ajouter une photo » : vous pourrez choisir une image de votre ordinateur ou de votre téléphone.</div>';
+
+    return '<div class="wrap"><div class="con-card">' +
+      '<h2>Photos</h2>' +
+      '<p class="hint">Ces photos apparaissent dans la galerie du site. Elles sont automatiquement réduites ' +
+      '(max 1600 px) : le site reste rapide, même avec de nombreuses images.</p>' +
+      '<div class="con-row" style="margin-bottom:16px">' +
+      '<button class="con-btn primary" id="con-add">+ Ajouter une photo</button>' +
+      '<span class="con-state"><i></i>' + list.length + ' photo' + (list.length > 1 ? 's' : '') + '</span></div>' +
+      '<div class="con-thumbs">' + thumbs + '</div></div></div>';
+  }
+
+  /* --------------------------------------------------------------- RUBRIQUES
+     Une rubrique = un bloc de contenu (titre, texte, photo) affiché sous
+     l'accueil, sur la ou les pages choisies. On peut en ajouter, en renommer,
+     en supprimer et changer l'ordre. */
+  function rubriquesList() {
+    CON.data.rubriques = CON.data.rubriques || [];
+    return CON.data.rubriques;
+  }
+
+  function screenRubriques() {
+    var list = rubriquesList();
+    var cards = list.length ? list.map(function (r, i) {
+      var src = r.image || '';
+      return '<div class="con-thumb" data-i="' + i + '">' +
+        '<div class="ph">' + (src
+          ? '<img src="' + esc(src) + '" alt="' + esc(r.title || '') + '">'
+          : '<span class="none">Sans photo<br>(facultatif)</span>') + '</div>' +
+        '<div class="meta"><b>' + esc(r.title || '(sans titre)') + '</b>' +
+        '<small>' + 'sur : ' + (r.pages && r.pages.length
+          ? r.pages.map(function (p) { return (PAGE_LABELS.filter(function (x) { return x[0] === p; })[0] || [, p])[1]; }).join(', ')
+          : 'toutes les pages') + '</small></div>' +
+        '<div class="ops">' +
+        '<button class="con-btn sm mv" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+        '<button class="con-btn sm mv" data-down="' + i + '"' + (i === list.length - 1 ? ' disabled' : '') + '>▼</button>' +
+        '<button class="con-btn sm" data-edit="' + i + '">Modifier</button>' +
+        '<button class="con-btn sm danger" data-del="' + i + '">Suppr.</button>' +
+        '</div></div>';
+    }).join('') : '<div class="con-empty">Aucune rubrique ajoutée.<br>' +
+      'Une rubrique est une section que vous créez vous-même : titre, texte et photo, ' +
+      'affichés sur la page de votre choix.</div>';
+
+    return '<div class="wrap"><div class="con-card">' +
+      '<h2>Rubriques</h2>' +
+      '<p class="hint">Ajoutez vos propres sections (par exemple « Nos partenaires », « Nos réalisations »…) : ' +
+      'elles apparaissent sur l’accueil, sous les annonces.</p>' +
+      '<div class="con-row" style="margin-bottom:16px">' +
+      '<button class="con-btn primary" id="con-add">+ Ajouter une rubrique</button>' +
+      '<span class="con-state"><i></i>' + list.length + ' rubrique' + (list.length > 1 ? 's' : '') + '</span></div>' +
+      '<div class="con-thumbs">' + cards + '</div></div></div>';
+  }
+
+  /* ------------------------------------------------------------------ VIDÉOS */
+  /* accepte tous les formats de lien YouTube : watch?v=, youtu.be/, /embed/,
+     /shorts/. On ne garde que l'identifiant, comme le fait le site. */
+  function videoId(link) {
+    var v = String(link || '').trim();
+    if (!v) return '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+    var m = v.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/|\/v\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+  CON.videoId = videoId;
+
+  function screenVideos() {
+    var list = CON.data.videos || [];
+    var cards = list.length ? list.map(function (v, i) {
+      var id = videoId(v.link || v.videoId);
+      var thumb = id ? 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' : '';
+      return '<div class="con-thumb" data-i="' + i + '">' +
+        '<div class="ph">' + (thumb
+          ? '<img src="' + esc(thumb) + '" alt="' + esc(v.title || '') + '" loading="lazy">'
+          : '<span class="none">Lien à vérifier<br>(cliquez sur Modifier)</span>') + '</div>' +
+        '<div class="meta"><b>' + esc(v.title || '(sans titre)') + '</b>' +
+        '<small>' + esc(v.badge || '') + (id ? ' · ' + id : '') + '</small></div>' +
+        '<div class="ops">' +
+        '<button class="con-btn sm mv" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+        '<button class="con-btn sm mv" data-down="' + i + '"' + (i === list.length - 1 ? ' disabled' : '') + '>▼</button>' +
+        '<button class="con-btn sm" data-edit="' + i + '">Modifier</button>' +
+        '<button class="con-btn sm danger" data-del="' + i + '">Suppr.</button>' +
+        '</div></div>';
+    }).join('') : '<div class="con-empty">Aucune vidéo pour le moment.<br>' +
+      'Cliquez sur « Ajouter une vidéo » puis collez le lien YouTube : la vignette apparaîtra automatiquement.</div>';
+
+    return '<div class="wrap"><div class="con-card">' +
+      '<h2>Vidéos</h2>' +
+      '<p class="hint">Collez simplement le lien de la vidéo YouTube (ou son identifiant). ' +
+      'Elle s’affichera sur le site avec un lecteur adapté au téléphone.</p>' +
+      '<div class="con-row" style="margin-bottom:16px">' +
+      '<button class="con-btn primary" id="con-add">+ Ajouter une vidéo</button>' +
+      '<span class="con-state"><i></i>' + list.length + ' vidéo' + (list.length > 1 ? 's' : '') + '</span></div>' +
+      '<div class="con-thumbs">' + cards + '</div></div></div>';
   }
 
   /* ------------------------------------------------------- TEXTES DES PAGES */
@@ -697,6 +840,30 @@
       return '<div class="con-field" style="grid-column:1/-1"><label>' + esc(f.label) + '</label>' +
         '<textarea data-f="' + f.k + '" data-lines="1" placeholder="' + esc(f.ph || '') + '">' + esc(lines) + '</textarea></div>';
     }
+    if (f.type === 'pages') {
+      var sel = Array.isArray(v) ? v : (v ? String(v).split(',') : []);
+      var boxes = PAGE_LABELS.map(function (p) {
+        var on = sel.length === 0 || sel.indexOf(p[0]) >= 0;
+        return '<label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;' +
+          'text-transform:none;letter-spacing:0;color:#1c2c3b;margin:0 14px 8px 0">' +
+          '<input type="checkbox" data-page="' + p[0] + '"' + (on ? ' checked' : '') + ' style="width:auto"> ' +
+          esc(p[1]) + '</label>';
+      }).join('');
+      return '<div class="con-field" style="grid-column:1/-1"><label>' + esc(f.label) + '</label>' +
+        '<div style="border:1px solid #cfd7e0;border-radius:9px;padding:10px 12px 4px">' + boxes + '</div></div>';
+    }
+    if (f.k === 'link') {
+      var idPrev = videoId(v);
+      return '<div class="con-field" style="grid-column:1/-1"><label>' + esc(f.label) + '</label>' +
+        '<input type="text" data-f="link" data-video="1" value="' + esc(v) + '" placeholder="' + esc(f.ph || '') + '">' +
+        '<div class="con-row" id="con-video-prev" style="margin-top:8px;align-items:center">' +
+        (idPrev
+          ? '<div class="con-item" style="margin:0;padding:6px"><div class="pic" style="width:120px;height:68px">' +
+            '<img src="https://i.ytimg.com/vi/' + esc(idPrev) + '/mqdefault.jpg" alt=""></div></div>' +
+            '<span class="con-state on"><i></i>Vidéo reconnue</span>'
+          : '<span class="con-state"><i></i>Aperçu dès que le lien est complet</span>') +
+        '</div></div>';
+    }
     if (f.type === 'image') {
       return '<div class="con-field" style="grid-column:1/-1"><label>' + esc(f.label) + '</label>' +
         '<div class="con-row" style="align-items:flex-start">' +
@@ -756,8 +923,25 @@
           var holder = $('#con-img-prev', m);
           if (holder) holder.parentNode.innerHTML = '<span id="con-img-prev" style="font-size:11px">aucune</span>';
         });
+        var linkIn = $('[data-f="link"]', m);
+        if (linkIn) linkIn.addEventListener('input', function () {
+          var id = videoId(linkIn.value);
+          var box = $('#con-video-prev', m);
+          if (!box) return;
+          box.innerHTML = id
+            ? '<div class="con-item" style="margin:0;padding:6px"><div class="pic" style="width:120px;height:68px">' +
+              '<img src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt=""></div></div>' +
+              '<span class="con-state on"><i></i>Vidéo reconnue</span>'
+            : '<span class="con-state"><i></i>Aperçu dès que le lien est complet</span>';
+        });
         $('[data-cancel]', m).addEventListener('click', function () { m.remove(); });
         $('[data-ok]', m).addEventListener('click', function () {
+          if (screen.id === 'rubriques') {
+            var all = $$('[data-page]', m).map(function (c) { return c.getAttribute('data-page'); });
+            var checked = $$('[data-page]', m).filter(function (c) { return c.checked; })
+              .map(function (c) { return c.getAttribute('data-page'); });
+            item.pages = (checked.length === all.length) ? [] : checked;
+          }
           $$('[data-f]', m).forEach(function (elIn) {
             var k = elIn.getAttribute('data-f');
             var v = elIn.value;
@@ -769,6 +953,11 @@
                 });
             } else item[k] = v.trim();
           });
+          if (item.link !== undefined) {
+            var vid = videoId(item.link);
+            if (!vid) { toast('Ce lien de vidéo n’est pas reconnu. Exemple : https://www.youtube.com/watch?v=XXXXXXXXXXX', 'err'); return; }
+            item.videoId = vid;
+          }
           if (!item.id) item.id = uid();
           var arr = screen.list();
           if (isNew) arr.push(item); else arr[index] = item;

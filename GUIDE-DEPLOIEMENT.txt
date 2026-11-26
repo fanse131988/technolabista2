@@ -39,8 +39,13 @@ CE QUE CONTIENT LE DOSSIER
   b) Une console s'ouvre : menu à gauche, formulaires à droite.
      • Annonces « À la une » : liste avec ▲ ▼ Modifier Supprimer ;
        la première de la liste s'affiche en grand sur l'accueil.
-     • Actualités, Services & prix, Agenda, Photos : mêmes listes
-       simples, avec un bouton « + Ajouter… ».
+     • Actualités, Services & prix, Agenda : mêmes listes simples.
+     • Photos : vos images apparaissent en vraies vignettes ; ajoutez,
+       remplacez, réordonnez ou supprimez en un clic.
+     • Vidéos : collez simplement le lien YouTube, la vignette et le
+       lecteur se font automatiquement (ajout et modification).
+     • Rubriques : créez vos propres sections (titre, texte, photo) et
+       choisissez les pages où elles apparaissent.
      • Textes des pages : choisissez la page, puis modifiez chaque
        texte dans son champ (aucun clic sur le site n'est nécessaire).
      • Coordonnées : téléphone, e-mail, adresse, horaires.

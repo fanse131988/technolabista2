@@ -389,11 +389,89 @@
     });
   }
 
+  function videoId(link) {
+    var v = String(link || '').trim();
+    if (!v) return '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+    var m = v.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/|\/v\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  function renderVideos(list) {
+    var box = D.getElementById('ista-cms-videos');
+    if (!box || !list || !list.length) return;
+    box.innerHTML = list.map(function (v) {
+      var id = videoId(v.link || v.videoId);
+      var thumb = id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+      return '<div class="bg-white border border-gray-200 shadow-sm overflow-hidden group">' +
+        '<div class="relative aspect-video bg-[#0f2a44] cursor-pointer" data-video="' + esc(id) + '" ' +
+        'role="button" tabindex="0" aria-label="Lire la vidéo : ' + esc(v.title || '') + '">' +
+        (thumb ? '<img src="' + thumb + '" alt="' + esc(v.title || '') + '" loading="lazy" ' +
+          'class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition">' : '') +
+        '<div class="absolute inset-0 flex items-center justify-center">' +
+        '<span class="w-14 h-14 rounded-full bg-white/90 group-hover:bg-[#da9d3c] flex items-center justify-center shadow-lg transition">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#0f2a44] translate-x-[1px]">' +
+        '<path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></div>' +
+        (v.badge ? '<span class="absolute top-3 left-3 text-[10px] uppercase tracking-widest bg-[#da9d3c] ' +
+          'text-[#0f2a44] font-bold px-2 py-0.5 rounded">' + esc(v.badge) + '</span>' : '') +
+        '</div>' +
+        '<p class="p-3 text-xs font-bold text-[#0f2a44]">' + esc(v.title || '') + '</p></div>';
+    }).join('');
+    /* un clic ouvre le lecteur du site avec le bon identifiant */
+    Array.prototype.forEach.call(box.querySelectorAll('[data-video]'), function (card) {
+      var open = function () {
+        var id = card.getAttribute('data-video');
+        if (!id) return;
+        /* on complète la bibliothèque du site pour que le lecteur affiche
+           aussi les vidéos ajoutées depuis la console */
+        try {
+          if (W.VIDEO_LIBRARY && !W.VIDEO_LIBRARY[id]) {
+            var t = card.getAttribute('aria-label') || '';
+            W.VIDEO_LIBRARY[id] = { title: t.replace(/^Lire la vidéo\s*:\s*/, '') || 'TechnoLAB-ISTA TV' };
+          }
+        } catch (e) {}
+        if (typeof W.openVideoModal === 'function') { W.openVideoModal(id); return; }
+        W.open('https://www.youtube.com/watch?v=' + id, '_blank');
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  }
+
+  /* rubriques créées depuis la console : blocs titre + texte + photo */
+  function renderRubriques(list) {
+    var accueil = D.getElementById('page-accueil');
+    var host = D.getElementById('ista-rubriques');
+    if (!accueil) return;
+    if (!list || !list.length) { if (host) host.remove(); return; }
+    if (!host) {
+      host = D.createElement('div');
+      host.id = 'ista-rubriques';
+      var anchor = D.getElementById('home-annonces');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+      else accueil.appendChild(host);
+    }
+    var page = (D.querySelector('.page-view:not(.hidden)') || {}).id || 'page-accueil';
+    var pid = page.replace('page-', '');
+    host.innerHTML = list.filter(function (r) {
+      return !r.pages || !r.pages.length || r.pages.indexOf(pid) >= 0;
+    }).map(function (r) {
+      return '<section class="py-12 sm:py-16 px-4 sm:px-8 max-w-[1180px] mx-auto border-t border-gray-200">' +
+        '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">' +
+        (r.image ? '<div class="lg:col-span-5"><img src="' + esc(r.image) + '" alt="' + esc(r.title || '') +
+          '" loading="lazy" class="w-full h-56 object-cover shadow-md"></div>' : '') +
+        '<div class="' + (r.image ? 'lg:col-span-7' : 'lg:col-span-12') + '">' +
+        '<h2 class="text-3xl sm:text-4xl font-bold text-[#333333] leading-none">' + esc(r.title || '') + '</h2>' +
+        (r.text ? '<p class="text-sm text-[#444444] mt-3 leading-relaxed max-w-2xl">' + esc(r.text) + '</p>' : '') +
+        '</div></div></section>';
+    }).join('');
+  }
+
   function renderGallery(list) {
     var box = D.getElementById('ista-cms-gallery');
     if (!box || !list || !list.length) return;
     box.innerHTML = list.map(function (g) {
-      var src = g.image || g.src || '';
+      var src = g.img || g.image || g.src || '';
       return '<figure class="overflow-hidden bg-white border border-gray-200 shadow-sm">' +
         (src ? '<img src="' + esc(src) + '" alt="' + esc(g.cap || g.title || '') + '" loading="lazy" ' +
           'class="w-full h-56 object-cover">' : '') +
@@ -411,6 +489,8 @@
     renderEvents(d.events || coll.events);
     renderNews(d.news || coll.news);
     renderGallery(d.gallery || coll.photos);
+    renderVideos(d.videos || coll.videos);
+    renderRubriques(d.rubriques || coll.rubriques);
     renderExtras(coll);
   }
 
