@@ -121,8 +121,9 @@
       -webkit-overflow-scrolling: touch;
     }
     @media (max-width: 640px) {
-      #preinscription-modal { padding-top: 12px; }
-      #preinscription-modal .relative { max-height: calc(100vh - 1.5rem); }
+      #preinscription-modal { padding-top: calc(var(--ih-h, 118px) + 12px); padding-bottom: 16px; }
+      #preinscription-modal .relative { max-height: calc(100vh - var(--ih-h, 118px) - 54px - 1rem); overflow-y: auto; -webkit-overflow-scrolling: touch; min-width: 0; }
+      #preinscription-modal select, #preinscription-modal input, #preinscription-modal textarea { max-width: 100%; overflow-wrap: anywhere; }
     }
     /* la pastille de démonstration des pages est masquée sur téléphone (la navigation est dans le menu) */
     @media (max-width: 639px) { .ista-floating-demo { display: none !important; } }
@@ -1120,11 +1121,11 @@
 <button type="button" class="mn-item" onclick="switchPage('presentation','section-campus'); closeDrawer();"><span class="puce"></span><span>Organisation & Campus</span></button>
 </div></details>
 <details class="mn-acc"><summary><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 8.6 12 4.4l9.6 4.2-9.6 4.2z"/><path d="M6.4 11v4.2c0 1.5 2.6 2.6 5.6 2.6s5.6-1.1 5.6-2.6V11"/></svg><span>Formations</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mn-sous">
-<button type="button" class="mn-item" onclick="switchPage('licences'); closeDrawer();"><span class="puce"></span><span>Le cycle DUT (Bac+2)</span></button>
-<button type="button" class="mn-item" onclick="switchPage('licences'); closeDrawer();"><span class="puce"></span><span>Licence Pro (Bac+3)</span></button>
-<button type="button" class="mn-item" onclick="switchPage('masters'); closeDrawer();"><span class="puce"></span><span>Master & Ingénierie (Bac+5)</span></button>
-<button type="button" class="mn-item" onclick="switchPage('masters'); closeDrawer();"><span class="puce"></span><span>Executive MBA</span></button>
-<button type="button" class="mn-item" onclick="switchPage('masters'); closeDrawer();"><span class="puce"></span><span>Certifications pro</span></button>
+<a class="mn-item" href="https://www.technolab-ista.ml/pdf/dutfcb.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Le cycle DUT (Bac+2)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://www.technolab-ista.ml/pdf/proglicense.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Licence Pro (Bac+3)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://www.technolab-ista.ml/pdf/masterlmd.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Master & Ingénierie (Bac+5)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://www.technolab-ista.ml/pdf/masterparcourslmd.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Executive MBA</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://www.technolab-ista.ml/pdf/masterparcourslmd.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Certifications pro</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 <a class="mn-item" href="https://www.technolab-ista.ml/pdf/cataloguetechnolabnew.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Catalogue des formations (PDF)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 <a class="mn-item" href="fiche-formations.html" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Fiche Licence Pro & DUT (PDF)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 </div></details>
@@ -5034,7 +5035,7 @@ function closeDrawer() {
        ========================================================================= -->
 
   <!-- 1. SEARCH MODAL -->
-  <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-20 px-4">
+  <div id="search-modal" class="fixed inset-0 z-[70] hidden flex items-start justify-center pt-20 px-4">
     <div onclick="closeSearchModal()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
     <div class="relative z-10 w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-[#0f2a44] text-white p-5 flex items-center justify-between">
@@ -5049,7 +5050,7 @@ function closeDrawer() {
   </div>
 
   <!-- 2. PRE-INSCRIPTION & CONTACT MODAL -->
-  <div id="preinscription-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+  <div id="preinscription-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
     <div onclick="closePreinscriptionModal()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
     <div class="relative z-10 w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-[#0f2a44] text-white p-6 flex items-center justify-between">
@@ -5172,7 +5173,7 @@ function closeDrawer() {
   </div>
 
   <!-- 3. DYNAMIC INFO / NEWS / VIDEO / CONFIRMATION MODAL -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+  <div id="info-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
     <div onclick="closeInfoModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
     <div class="relative z-10 w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-[#0f2a44] text-white p-6 flex items-center justify-between">
