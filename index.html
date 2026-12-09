@@ -779,6 +779,111 @@
 @media (max-width:520px){#ista-carte{padding:40px 14px 44px;}#ista-carte .ct-sub{font-size:12px;}}
 @media (prefers-reduced-motion:reduce){#ista-carte .ct-pin circle.pulse{animation:none;}}
 </style>
+<style id="ista-mobnav-css">
+/* ======================================================================
+   NAVIGATION MOBILE — accordéons du tiroir + barre d'icônes en bas
+   Compatible : Chrome/Edge, Firefox, Safari (iPhone/iPad), Samsung Internet,
+   Opera, navigateurs Android — replis prévus, aucun JavaScript obligatoire.
+   ====================================================================== */
+/* le tiroir doit recouvrir l'en-tête fixe (z-index 60) */
+#mobile-drawer{z-index:99940 !important;}
+#mobile-drawer .mn-haut{padding-top:4px;}
+#ista-mobnav .mn-bloc{margin-top:18px;}
+#ista-mobnav .mn-titre{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:#da9d3c;font-weight:800;}
+#ista-mobnav a.mn-item,#ista-mobnav button.mn-item{display:flex;align-items:center;gap:11px;width:100%;
+  text-align:left;padding:12px 13px;margin-bottom:6px;border-radius:12px;
+  background:rgba(255,255,255,.05);color:#fff;font-size:13.5px;font-weight:600;line-height:1.25;
+  border:1px solid transparent;text-decoration:none;cursor:pointer;font-family:inherit;
+  -webkit-transition:background .18s ease,color .18s ease,border-color .18s ease;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;}
+#ista-mobnav a.mn-item:active,#ista-mobnav button.mn-item:active,
+#ista-mobnav a.mn-item:hover,#ista-mobnav button.mn-item:hover{
+  background:#da9d3c;color:#0f2a44;border-color:#da9d3c;}
+#ista-mobnav .mn-item svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:#da9d3c;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+#ista-mobnav .mn-item:active svg,#ista-mobnav .mn-item:hover svg{stroke:#0f2a44;}
+
+/* accordéon : <details>/<summary> natif, sans JS */
+#ista-mobnav details.mn-acc{margin-bottom:7px;border:1px solid rgba(255,255,255,.14);
+  border-radius:13px;background:rgba(255,255,255,.045);overflow:hidden;}
+/* pas de display:flex sur <summary> (bug des vieux Safari) : flottant + absolu, valable partout */
+#ista-mobnav details.mn-acc summary{list-style:none;cursor:pointer;display:block;position:relative;
+  padding:13px 42px 13px 13px;font-size:13.5px;font-weight:700;color:#fff;line-height:1.25;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}
+#ista-mobnav details.mn-acc summary::-webkit-details-marker{display:none;}
+#ista-mobnav details.mn-acc summary::marker{content:"";}
+#ista-mobnav details.mn-acc summary>svg.mn-ico{float:left;width:19px;height:19px;margin:0 11px 0 0;
+  fill:none;stroke:#da9d3c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+#ista-mobnav details.mn-acc summary>span{display:block;overflow:hidden;min-height:19px;line-height:19px;}
+#ista-mobnav details.mn-acc summary .mn-chev{position:absolute;right:14px;top:50%;margin-top:-7px;
+  width:14px;height:14px;fill:none;stroke:#da9d3c;stroke-width:2.2;stroke-linecap:round;
+  stroke-linejoin:round;-webkit-transition:-webkit-transform .2s ease;transition:transform .2s ease;
+  -ms-transition:transform .2s ease;}
+#ista-mobnav details.mn-acc[open]{border-color:rgba(218,157,60,.65);background:rgba(218,157,60,.08);}
+#ista-mobnav details.mn-acc[open] summary{color:#f3d9a4;}
+#ista-mobnav details.mn-acc[open] summary .mn-chev{-webkit-transform:rotate(180deg);transform:rotate(180deg);}
+#ista-mobnav .mn-sous{padding:2px 10px 10px;display:block;}
+#ista-mobnav .mn-sous a,#ista-mobnav .mn-sous button{display:flex;align-items:center;gap:9px;width:100%;
+  text-align:left;padding:9px 11px;margin-top:5px;border-radius:9px;background:rgba(15,42,68,.55);
+  color:#dbe7f4;font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.08);
+  cursor:pointer;font-family:inherit;line-height:1.25;}
+#ista-mobnav .mn-sous a:active,#ista-mobnav .mn-sous button:active,
+#ista-mobnav .mn-sous a:hover,#ista-mobnav .mn-sous button:hover{background:#cfe0f5;color:#0f2a44;}
+#ista-mobnav .mn-sous a .puce,#ista-mobnav .mn-sous button .puce{width:5px;height:5px;border-radius:99px;
+  background:#da9d3c;flex:0 0 auto;}
+#ista-mobnav .mn-sous a .ext{width:12px;height:12px;margin-left:auto;flex:0 0 auto;fill:none;
+  stroke:#8fb2d6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------------- barre d'icônes fixe en bas (mobile uniquement) ---------------- */
+#ista-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;
+  background:#0b1f38;border-top:1px solid rgba(243,217,164,.35);
+  -webkit-box-shadow:0 -8px 24px rgba(4,14,26,.45);box-shadow:0 -8px 24px rgba(4,14,26,.45);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-bottom:constant(safe-area-inset-bottom);}
+#ista-tabbar .tb-row{display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:stretch;
+  max-width:560px;margin:0 auto;}
+#ista-tabbar .tb-item{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0;
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;
+  -webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  gap:3px;padding:8px 2px 7px;text-decoration:none;border:0;background:none;cursor:pointer;
+  font-family:inherit;color:#b9cde2;-webkit-tap-highlight-color:transparent;}
+#ista-tabbar .tb-item svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;}
+#ista-tabbar .tb-item span{font-size:9.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+#ista-tabbar .tb-item.actif{color:#f3d9a4;}
+#ista-tabbar .tb-item.actif svg{stroke:#f3d9a4;}
+#ista-tabbar .tb-item.actif::before{content:"";position:absolute;top:0;width:26px;height:2px;
+  border-radius:2px;background:#f3d9a4;}
+#ista-tabbar .tb-item{position:relative;}
+#ista-tabbar .tb-item:active{background:rgba(243,217,164,.12);}
+
+@media (max-width:1279px){
+  #ista-tabbar{display:block;}
+  /* le bouton « retour en haut » ne doit pas chevaucher la barre */
+  #ista-top{bottom:calc(66px + env(safe-area-inset-bottom,0px)) !important;}
+  /* le bouton « Modifier le site » remonte au-dessus de la barre et devient une simple icône */
+  #ista-admin-btn{bottom:calc(66px + env(safe-area-inset-bottom,0px)) !important;
+    right:10px !important;padding:9px !important;border-radius:999px !important;}
+  #ista-admin-btn span{display:none !important;}
+  html body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px)) !important;}
+  /* la pastille de démonstration « Vues » encombre le bas sur mobile */
+  .ista-floating-demo{display:none !important;}
+}
+@media (max-width:1279px){
+  #ista-mobnav .mn-item,#ista-mobnav details.mn-acc summary{padding:12px;}
+  #ista-mobnav .mn-sous a,#ista-mobnav .mn-sous button{font-size:12px;}
+}
+@media (prefers-reduced-motion:reduce){
+  #ista-mobnav a.mn-item,#ista-mobnav button.mn-item,#ista-mobnav details.mn-acc summary .mn-chev{
+    -webkit-transition:none !important;transition:none !important;}
+}
+/* impression : ni barre ni tiroir */
+@media print{#ista-tabbar{display:none !important;}html body{padding-bottom:0 !important;}}
+</style>
 <header id="ista-header" class="fixed top-0 left-0 right-0">
   <!-- ===== BANDEAU : logo + nom de l'institut + accroches ===== -->
   <div class="ih-bar">
@@ -1001,56 +1106,52 @@
           </button>
         </div>
 
-        <!-- Page Switcher Pills -->
-        <div class="mt-6">
-          <p class="text-[11px] uppercase tracking-widest text-[#da9d3c] font-semibold mb-3">Navigation</p>
-          <div class="space-y-2">
-            <button onclick="switchPage('accueil'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-[#da9d3c] text-[#0f2a44] font-bold transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-home"/></svg>Accueil — annonces & événements</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('presentation'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-building"/></svg>Présentation de l'Institut</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('licences'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-cap"/></svg>Formations — DUT & Licences Pro</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('masters'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-cap"/></svg>Formations — Masters & MBA</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('international'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-globe"/></svg>International & partenaires</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('campus'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-users"/></svg>Vie estudiantine & campus</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <a href="https://e-technolab-ista.org/" target="_blank" rel="noopener noreferrer" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-laptop"/></svg>ISTA Online</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </a>
-            <button onclick="switchPage('actualites'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-news"/></svg>Actualités, événements & vidéos</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('galerie'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-news"/></svg>Galerie photo</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('alumni'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-users"/></svg>Réseau Alumni</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-            <button onclick="switchPage('contact'); toggleMobileDrawer();" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-[#da9d3c] hover:text-[#0f2a44] font-medium transition flex items-center justify-between">
-              <span class="inline-flex items-center gap-3"><svg class="nav-ic" aria-hidden="true"><use href="#ista-ic-mail"/></svg>Écrivez-nous</span>
-              <svg class="w-5 h-5"><use href="#icon-gec-arrow"/></svg>
-            </button>
-          </div>
-        </div>
+        <div id="ista-mobnav">
+<p class="mn-titre">Navigation</p>
+<button type="button" class="mn-item" onclick="switchPage('accueil'); closeDrawer();"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.4 12 3.4l8.8 7v9.2a1 1 0 0 1-1 1h-5v-6H9.2v6h-5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+<a class="mn-item" href="https://e-technolab-ista.org/" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19h20"/></svg><span>ISTA Online</span></a>
+<button type="button" class="mn-item" onclick="switchPage('contact'); closeDrawer();"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.8 6.8 8.2 5.8 8.2-5.8"/></svg><span>Écrivez-nous</span></button>
+<div class="mn-bloc"><p class="mn-titre">Rubriques &amp; sous-rubriques</p>
+<details class="mn-acc"><summary><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.4 12 3.4l8.8 7v9.2a1 1 0 0 1-1 1h-5v-6H9.2v6h-5a1 1 0 0 1-1-1z"/></svg><span>Présentation</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mn-sous">
+<button type="button" class="mn-item" onclick="switchPage('presentation'); closeDrawer();"><span class="puce"></span><span>Historique & Missions</span></button>
+<button type="button" class="mn-item" onclick="switchPage('presentation','section-mot-president'); closeDrawer();"><span class="puce"></span><span>Mot du Président</span></button>
+<button type="button" class="mn-item" onclick="switchPage('presentation','section-valeurs'); closeDrawer();"><span class="puce"></span><span>Mission, Vision & Valeurs</span></button>
+<button type="button" class="mn-item" onclick="switchPage('presentation','section-domaines'); closeDrawer();"><span class="puce"></span><span>Agréments & Accréditations</span></button>
+<button type="button" class="mn-item" onclick="switchPage('presentation','section-campus'); closeDrawer();"><span class="puce"></span><span>Organisation & Campus</span></button>
+</div></details>
+<details class="mn-acc"><summary><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 8.6 12 4.4l9.6 4.2-9.6 4.2z"/><path d="M6.4 11v4.2c0 1.5 2.6 2.6 5.6 2.6s5.6-1.1 5.6-2.6V11"/></svg><span>Formations</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mn-sous">
+<button type="button" class="mn-item" onclick="switchPage('licences'); closeDrawer();"><span class="puce"></span><span>Le cycle DUT (Bac+2)</span></button>
+<button type="button" class="mn-item" onclick="switchPage('licences'); closeDrawer();"><span class="puce"></span><span>Licence Pro (Bac+3)</span></button>
+<button type="button" class="mn-item" onclick="switchPage('masters'); closeDrawer();"><span class="puce"></span><span>Master & Ingénierie (Bac+5)</span></button>
+<button type="button" class="mn-item" onclick="switchPage('masters'); closeDrawer();"><span class="puce"></span><span>Executive MBA</span></button>
+<button type="button" class="mn-item" onclick="switchPage('masters'); closeDrawer();"><span class="puce"></span><span>Certifications pro</span></button>
+<a class="mn-item" href="https://www.technolab-ista.ml/pdf/cataloguetechnolabnew.pdf" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Catalogue des formations (PDF)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="fiche-formations.html" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>Fiche Licence Pro & DUT (PDF)</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</div></details>
+<details class="mn-acc"><summary><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a1 1 0 0 1 1 1v13H5a1 1 0 0 1-1-1z"/><path d="M16 9h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-3z"/><path d="M7.5 9h5M7.5 12.5h5M7.5 16h3"/></svg><span>International</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mn-sous">
+<button type="button" class="mn-item" onclick="switchPage('international'); closeDrawer();"><span class="puce"></span><span>Politique internationale</span></button>
+<button type="button" class="mn-item" onclick="switchPage('international','section-partenaires'); closeDrawer();"><span class="puce"></span><span>Partenaires & accréditations</span></button>
+<a class="mn-item" href="https://www.esgf.com/" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>MBA ESG / ESGCI — Paris</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://e4impact.org/" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>E4Impact MBA — Milan</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://www.graduateinstitute.ch/fr/dpp" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>IHEID Genève — Executive Master DDP</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://fstt.uae.ac.ma/" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>FST Tanger — Maroc</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://uvci.online/" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>UVCI — Côte d'Ivoire</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+<a class="mn-item" href="https://swsu.ru/en" target="_blank" rel="noopener noreferrer" onclick="closeDrawer()"><span class="puce"></span><span>SWSU — Russie</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</div></details>
+<details class="mn-acc"><summary><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.4" r="3.2"/><path d="M3.2 19.4c0-3.2 2.6-5.4 5.8-5.4s5.8 2.2 5.8 5.4"/><path d="M16.4 6.2a3 3 0 0 1 0 5.8"/><path d="M17.6 14.6c2 .7 3.3 2.3 3.3 4.5"/></svg><span>Vie étudiante</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mn-sous">
+<button type="button" class="mn-item" onclick="switchPage('campus'); closeDrawer();"><span class="puce"></span><span>Le campus & les 9 sites</span></button>
+<button type="button" class="mn-item" onclick="switchPage('campus'); closeDrawer();"><span class="puce"></span><span>Plan des sites (carte)</span></button>
+<button type="button" class="mn-item" onclick="switchPage('campus','section-clubs'); closeDrawer();"><span class="puce"></span><span>Clubs, SETI & associations</span></button>
+<button type="button" class="mn-item" onclick="switchPage('alumni'); closeDrawer();"><span class="puce"></span><span>Réseau Alumni (+10 000 diplômés)</span></button>
+<button type="button" class="mn-item" onclick="switchPage('presentation','section-vie'); closeDrawer();"><span class="puce"></span><span>Une école autrement</span></button>
+</div></details>
+<details class="mn-acc"><summary><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a1 1 0 0 1 1 1v13H5a1 1 0 0 1-1-1z"/><path d="M16 9h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-3z"/><path d="M7.5 9h5M7.5 12.5h5M7.5 16h3"/></svg><span>Actualités</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="mn-sous">
+<button type="button" class="mn-item" onclick="switchPage('actualites'); closeDrawer();"><span class="puce"></span><span>Événements à venir</span></button>
+<button type="button" class="mn-item" onclick="switchPage('actualites','section-videos'); closeDrawer();"><span class="puce"></span><span>Nos vidéos (TechnoLAB-ISTA TV)</span></button>
+<button type="button" class="mn-item" onclick="switchPage('galerie'); closeDrawer();"><span class="puce"></span><span>Galerie photo</span></button>
+<button type="button" class="mn-item" onclick="switchPage('actualites','section-news'); closeDrawer();"><span class="puce"></span><span>News & Event</span></button>
+</div></details>
+</div></div>
 
         <div class="mt-6 border-t border-white/15 pt-5 space-y-2 text-sm">
           <p class="text-[11px] uppercase tracking-widest text-[#da9d3c] font-semibold mb-2">Accès Rapide</p>
@@ -1078,6 +1179,64 @@
     </div>
   </div>
 
+  <!-- ===== BARRE D'ICÔNES MOBILE (bas de page) ===== -->
+<nav id="ista-tabbar" aria-label="Navigation rapide">
+  <div class="tb-row">
+    <button type="button" class="tb-item actif" data-tab="accueil" onclick="switchPage('accueil')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.4 12 3.4l8.8 7v9.2a1 1 0 0 1-1 1h-5v-6H9.2v6h-5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span>
+    </button>
+    <button type="button" class="tb-item" data-tab="licences" onclick="switchPage('licences')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 8.6 12 4.4l9.6 4.2-9.6 4.2z"/><path d="M6.4 11v4.2c0 1.5 2.6 2.6 5.6 2.6s5.6-1.1 5.6-2.6V11"/></svg><span>Formations</span>
+    </button>
+    <button type="button" class="tb-item" data-tab="campus" onclick="switchPage('campus')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.4" r="3.2"/><path d="M3.2 19.4c0-3.2 2.6-5.4 5.8-5.4s5.8 2.2 5.8 5.4"/><path d="M16.4 6.2a3 3 0 0 1 0 5.8"/><path d="M17.6 14.6c2 .7 3.3 2.3 3.3 4.5"/></svg><span>Campus</span>
+    </button>
+    <button type="button" class="tb-item" data-tab="actualites" onclick="switchPage('actualites')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a1 1 0 0 1 1 1v13H5a1 1 0 0 1-1-1z"/><path d="M16 9h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-3z"/><path d="M7.5 9h5M7.5 12.5h5M7.5 16h3"/></svg><span>Actualités</span>
+    </button>
+    <button type="button" class="tb-item" data-tab="contact" onclick="switchPage('contact')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.8 6.8 8.2 5.8 8.2-5.8"/></svg><span>Contact</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+/* fermeture du tiroir (utilisée aussi par les liens du menu mobile) */
+function closeDrawer() {
+  var d = document.getElementById('mobile-drawer');
+  if (d && !d.classList.contains('hidden')) { d.classList.add('hidden'); }
+}
+/* l'icône active de la barre du bas suit la page affichée */
+(function () {
+  function majOnglet() {
+    var actif = 'accueil';
+    var visibles = document.querySelectorAll('main.page-view');
+    for (var i = 0; i < visibles.length; i++) {
+      if (!visibles[i].classList.contains('hidden')) {
+        actif = (visibles[i].id || '').replace('page-', '') || 'accueil';
+        break;
+      }
+    }
+    var corresp = { accueil: 'accueil', licences: 'licences', masters: 'licences',
+                    campus: 'campus', alumni: 'campus', actualites: 'actualites',
+                    galerie: 'actualites', contact: 'contact' };
+    var cle = corresp[actif] || 'accueil';
+    var items = document.querySelectorAll('#ista-tabbar .tb-item');
+    for (var j = 0; j < items.length; j++) {
+      items[j].classList.toggle('actif', items[j].getAttribute('data-tab') === cle);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', majOnglet);
+  } else { majOnglet(); }
+  var racine = document.querySelector('#ista-tabbar');
+  if (racine && window.MutationObserver) {
+    new MutationObserver(majOnglet).observe(document.body, { attributes: true, subtree: true,
+      attributeFilter: ['class'] });
+  }
+  window.addEventListener('hashchange', majOnglet);
+})();
+</script>
   <!-- FLOATING PAGE SWITCHER BAR (BOTTOM LEFT PILL FOR EASY PREVIEW OF ALL 10 PAGES) -->
   <div class="ista-floating-demo fixed bottom-4 left-4 z-40 bg-[#061725]/95 backdrop-blur-md text-white px-3 py-2 rounded-2xl shadow-2xl border border-[#da9d3c]/40 flex flex-wrap items-center gap-1.5 text-[11px]">
     <span class="text-[#da9d3c] font-semibold px-2 hidden sm:inline">Vues :</span>
