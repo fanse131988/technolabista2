@@ -86,6 +86,7 @@
 
   function installVisibility() {
     injectSafetyCss();
+    try { injectMenuCss(); } catch (e) {}
     forceReveal(D);
 
     /* 1) immédiat, puis après les routines d'animation des autres modules */
@@ -439,11 +440,126 @@
   }
 
   /* rubriques créées depuis la console : blocs titre + texte + photo */
+  var RUB_CSS = [
+    /* rubriques créées depuis la console : surbrillance dorée de la charte */
+    '#ista-rubriques .ista-rub{position:relative;background:#fffbf3;',
+    '  border-top:3px solid #da9d3c;box-shadow:inset 0 0 0 1px rgba(218,157,60,.18);',
+    '  transition:background .35s ease, box-shadow .35s ease, transform .35s ease;}',
+    /* filet doré qui s’allume sur le côté gauche */
+    '#ista-rubriques .ista-rub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;',
+    '  background:linear-gradient(180deg,#da9d3c,rgba(218,157,60,0));',
+    '  opacity:.55;transition:opacity .35s ease,width .35s ease;}',
+    '#ista-rubriques .ista-rub:hover,#ista-rubriques .ista-rub:focus-within{',
+    '  background:#fff7e6;box-shadow:inset 0 0 0 1px rgba(218,157,60,.35),0 10px 28px rgba(218,157,60,.18);',
+    '  transform:translateY(-2px);}',
+    '#ista-rubriques .ista-rub:hover::before,#ista-rubriques .ista-rub:focus-within::before{opacity:1;width:6px;}',
+    /* le titre prend la couleur or au survol */
+    '#ista-rubriques .ista-rub h2{position:relative;display:inline-block;',
+    '  transition:color .3s ease;padding-bottom:10px;}',
+    '#ista-rubriques .ista-rub h2::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:64px;',
+    '  background:#da9d3c;transition:width .35s ease;}',
+    '#ista-rubriques .ista-rub:hover h2{color:#0f2a44;}',
+    '#ista-rubriques .ista-rub:hover h2::after{width:100%;}',
+    /* le soulignement doré s’efface quand le mot lui-même est surligné */
+    '#ista-rubriques .ista-rub h2:hover::after{opacity:0;}',
+    '#ista-rubriques .ista-rub h2::after{transition:width .35s ease,opacity .2s ease;}',
+    /* photo : cadre doré discret qui se renforce au survol */
+    '#ista-rubriques .ista-rub img{transition:transform .45s ease,box-shadow .35s ease;',
+    '  box-shadow:0 0 0 1px rgba(218,157,60,.25);}',
+    '#ista-rubriques .ista-rub:hover img{transform:scale(1.015);',
+    '  box-shadow:0 0 0 3px rgba(218,157,60,.55),0 12px 26px rgba(15,42,68,.18);}',
+    /* LE TEXTE : au survol de l’écriture, son fond devient BLEU CLAIR.
+       Titre : bleu clair franc (#cfe0f5) avec texte navy (contraste ~11:1).
+       Paragraphes / sous-rubriques : bleu plus doux (#e6effc). */
+    /* toutes les écritures des rubriques en gras (titres, sous-titres, textes) */
+    '#ista-rubriques .ista-rub h2{font-weight:800;}',
+    '#ista-rubriques .ista-rub h3{font-weight:800;}',
+    '#ista-rubriques .ista-rub p,#ista-rubriques .ista-rub li{font-weight:800;}',
+    '#ista-rubriques .ista-rub strong{font-weight:800;}',
+    '#ista-rubriques .ista-rub h2,#ista-rubriques .ista-rub h3,',
+    '#ista-rubriques .ista-rub p,#ista-rubriques .ista-rub li,',
+    '#ista-rubriques .ista-rub strong,#ista-rubriques .ista-rub span{',
+    '  transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;',
+    '  border-radius:6px;}',
+    /* on surligne le texte, pas toute la ligne */
+    '#ista-rubriques .ista-rub h2,#ista-rubriques .ista-rub h3{',
+    '  display:inline-block;width:auto;padding:2px 8px;margin-left:-8px;}',
+    '#ista-rubriques .ista-rub p,#ista-rubriques .ista-rub li{',
+    '  display:inline-block;padding:2px 6px;margin-left:-6px;}',
+    /* survol du titre : mot surligné en bleu clair, texte navy */
+    '#ista-rubriques .ista-rub h2:hover,#ista-rubriques .ista-rub h3:hover{',
+    '  background-color:#cfe0f5 !important;color:#0f2a44 !important;',
+    '  box-shadow:0 4px 14px rgba(15,42,68,.18);}',
+    /* survol des paragraphes et sous-rubriques : bleu clair plus doux */
+    '#ista-rubriques .ista-rub p:hover,#ista-rubriques .ista-rub li:hover,',
+    '#ista-rubriques .ista-rub strong:hover{',
+    '  background-color:#e6effc !important;color:#0f2a44 !important;}',
+    /* accessibilité : la zone survolée est aussi visible au clavier */
+    '#ista-rubriques .ista-rub h2:focus-visible,',
+    '#ista-rubriques .ista-rub p:focus-visible{',
+    '  background-color:#cfe0f5 !important;color:#0f2a44 !important;outline:2px solid #0f2a44;}',
+    '@media (prefers-reduced-motion: reduce){',
+    '  #ista-rubriques .ista-rub,#ista-rubriques .ista-rub::before,#ista-rubriques .ista-rub h2::after,',
+    '  #ista-rubriques .ista-rub img,#ista-rubriques .ista-rub h2,#ista-rubriques .ista-rub p{',
+    '  transition:none !important;transform:none !important;}}'
+  ].join('\n');
+
+  function injectRubCss() {
+    if (D.getElementById('ista-rub-css')) return;
+    var st = D.createElement('style');
+    st.id = 'ista-rub-css';
+    st.textContent = RUB_CSS;
+    (D.head || D.documentElement).appendChild(st);
+  }
+
+  /* même surbrillance que les rubriques de contenu, mais pour le menu du site
+     (rubriques de la barre du haut et sous-rubriques des menus déroulants) */
+  var MENU_CSS = [
+    /* rubriques du menu : écriture plus grande et en gras, sans déborder de la barre */
+    'nav .nav-link,nav .nav-dropdown>button,nav .nav-dropdown>a{',
+    '  font-size:clamp(12px,0.92vw,13.5px) !important;font-weight:700 !important;',
+    '  letter-spacing:0 !important;}',
+    /* on resserre légèrement l’espacement pour que tout tienne sur une ligne */
+    'nav[class*="gap-5"]{gap:12px !important;}',
+    'nav .nav-dropdown>button{gap:4px !important;}',
+    /* sous-rubriques des menus déroulants : plus grandes et en gras */
+    '.nav-dropdown-menu button,.nav-dropdown-menu a{',
+    '  font-size:14px !important;font-weight:600 !important;padding-top:11px !important;',
+    '  padding-bottom:11px !important;}',
+    '.nav-dropdown-menu button span,.nav-dropdown-menu a span{',
+    '  font-size:14px !important;font-weight:600 !important;}',
+    /* barre du bas « Vues : Accueil … » */
+    '.page-pill{font-size:13px !important;font-weight:700 !important;}',
+    /* rubriques de la barre du haut : le mot de la rubrique passe en navy sur fond bleu clair
+       (l’en-tête fixe a ses propres couleurs, définies dans index.html) */
+    'nav:not(.ih-nav) .nav-link:hover,nav:not(.ih-nav) .nav-dropdown>button:hover,nav:not(.ih-nav) .nav-dropdown>a:hover{',
+    '  color:#0f2a44 !important;background-color:#cfe0f5 !important;box-shadow:0 0 0 6px #cfe0f5;',
+    '  border-radius:6px;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease;}',
+    'nav:not(.ih-nav) .nav-link:hover svg,nav:not(.ih-nav) .nav-dropdown>button:hover svg{color:#0f2a44 !important;}',
+    /* sous-rubriques des menus déroulants (fond navy : bleu clair pour rester lisible) */
+    '.nav-dropdown-menu button:hover,.nav-dropdown-menu a:hover{',
+    '  background-color:#cfe0f5 !important;color:#0f2a44 !important;}',
+    '.nav-dropdown-menu button:hover svg,.nav-dropdown-menu a:hover svg{color:#0f2a44 !important;}',
+    '.nav-dropdown-menu button:hover span,.nav-dropdown-menu a:hover span{color:#0f2a44 !important;}',
+    /* barre du bas « Vues : Accueil … » */
+    '.page-pill:hover{background-color:#cfe0f5 !important;color:#0f2a44 !important;}',
+    '@media (prefers-reduced-motion: reduce){nav .nav-link{transition:none !important;}}'
+  ].join('\n');
+
+  function injectMenuCss() {
+    if (D.getElementById('ista-menu-css')) return;
+    var st = D.createElement('style');
+    st.id = 'ista-menu-css';
+    st.textContent = MENU_CSS;
+    (D.head || D.documentElement).appendChild(st);
+  }
+
   function renderRubriques(list) {
     var accueil = D.getElementById('page-accueil');
     var host = D.getElementById('ista-rubriques');
     if (!accueil) return;
     if (!list || !list.length) { if (host) host.remove(); return; }
+    injectRubCss();
     if (!host) {
       host = D.createElement('div');
       host.id = 'ista-rubriques';
@@ -456,14 +572,23 @@
     host.innerHTML = list.filter(function (r) {
       return !r.pages || !r.pages.length || r.pages.indexOf(pid) >= 0;
     }).map(function (r) {
-      return '<section class="py-12 sm:py-16 px-4 sm:px-8 max-w-[1180px] mx-auto border-t border-gray-200">' +
-        '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">' +
-        (r.image ? '<div class="lg:col-span-5"><img src="' + esc(r.image) + '" alt="' + esc(r.title || '') +
-          '" loading="lazy" class="w-full h-56 object-cover shadow-md"></div>' : '') +
-        '<div class="' + (r.image ? 'lg:col-span-7' : 'lg:col-span-12') + '">' +
-        '<h2 class="text-3xl sm:text-4xl font-bold text-[#333333] leading-none">' + esc(r.title || '') + '</h2>' +
-        (r.text ? '<p class="text-sm text-[#444444] mt-3 leading-relaxed max-w-2xl">' + esc(r.text) + '</p>' : '') +
-        '</div></div></section>';
+      /* styles directs : le site n'embarque pas toutes les classes de grille,
+         on garantit ainsi la même mise en page sur tous les navigateurs */
+      var txt = 'flex:1 1 320px;min-width:0;';
+      return '<section class="ista-rub" style="max-width:1320px;margin:0 auto;padding:70px 32px;' +
+        'display:flex;flex-wrap:wrap;gap:48px;align-items:center">' +
+        (r.image ? '<div style="flex:0 1 46%;min-width:280px">' +
+          '<img src="' + esc(r.image) + '" alt="' + esc(r.title || '') + '" loading="lazy" ' +
+          'style="width:100%;height:300px;object-fit:cover;display:block"></div>' : '') +
+        '<div style="' + txt + '">' +
+        '<h2 tabindex="0" style="font-size:clamp(2.7rem,5vw,4.4rem);line-height:1.08;font-weight:800;' +
+        'color:#333333;margin:0">' + esc(r.title || '') + '</h2>' +
+        (r.text ? '<div style="margin:18px 0 0;max-width:64ch">' +
+          String(r.text).split(/\r?\n/).filter(function (l) { return l.trim(); }).map(function (l) {
+            return '<p tabindex="0" style="font-size:1.5rem;font-weight:800;color:#2f3a45;' +
+              'margin:0 0 14px;line-height:1.6">' + esc(l) + '</p>';
+          }).join('') + '</div>' : '') +
+        '</div></section>';
     }).join('');
   }
 
@@ -533,4 +658,29 @@
   else start();
 
   W.IstaVisible = { forceReveal: forceReveal, apply: function () { applyStatic(W.ISTA_PUBLISHED && W.ISTA_PUBLISHED.data); applyDynamic(); } };
+})(window, document);
+
+/* ============================================================================
+   EN-TÊTE : le site pose un padding sur le <body> par script au chargement ;
+   on réapplique donc la hauteur de l'en-tête après coup, sur plusieurs rythmes,
+   pour que le contenu ne passe jamais sous le bandeau.
+   ========================================================================== */
+(function (W, D) {
+  function headerHeight() {
+    var h = D.getElementById('ista-header');
+    return h ? Math.round(h.getBoundingClientRect().height) : 0;
+  }
+  function reserveSpace() {
+    var h = headerHeight();
+    if (D.body) D.body.style.setProperty('padding-top', h + 'px', 'important');
+    if (h) D.documentElement.style.setProperty('--ih-h', h + 'px');
+  }
+  function boot() {
+    reserveSpace();
+    [80, 300, 900, 2000, 3500].forEach(function (ms) { setTimeout(reserveSpace, ms); });
+    W.addEventListener('resize', function () { setTimeout(reserveSpace, 120); });
+    W.addEventListener('load', reserveSpace);
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })(window, document);

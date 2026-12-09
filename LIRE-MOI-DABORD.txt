@@ -1,0 +1,16 @@
+Paquet livré le 16 novembre 2026 — TechnoLAB-ISTA
+
+Fichier : technolab-ista-site-16nov2026.zip  (6 567 329 octets ≈ 6,3 Mo)
+md5     : bc424298e157ac0807019b89821d12d9
+Dossier : technolab-ista-site/  (33 fichiers)
+
+Contient :
+  index.html ...................... 7 564 016 octets (md5 f5db0326c2a5)
+  fiche-formations.html + .pdf ..... fiche Licence Pro & Cycle DUT
+  frais-conditions.html + .pdf ..... Frais & conditions
+  agrements-confidentialite.html + .pdf
+  + console d'administration et fichiers de déploiement
+
+À vérifier après décompression :
+  la section « Nos Domaines de Formation » doit apparaître
+  juste sous la bannière de la page d'accueil.
