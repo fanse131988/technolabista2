@@ -1,0 +1,30 @@
+/* =====================================================================
+   RÈGLES FIREBASE À COLLER (copier-coller tel quel, sans rien modifier)
+   ---------------------------------------------------------------------
+   1) Firestore Database  > onglet « Règles »  → premier bloc
+   2) Storage             > onglet « Règles »  → second bloc
+   ===================================================================== */
+
+/* ---------- 1. FIRESTORE DATABASE ---------- */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    /* le site (collection « ista ») : lisible par tous, modifiable
+       uniquement par une personne connectée avec le code d'accès */
+    match /ista/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
+
+/* ---------- 2. STORAGE (photos) ---------- */
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

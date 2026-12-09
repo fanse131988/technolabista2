@@ -1,0 +1,171 @@
+========================================================================
+  ACTIVER LA PUBLICATION MONDIALE — 3 ÉTAPES, 10 MINUTES, GRATUIT
+  TechnoLAB-ISTA · aucune connaissance technique nécessaire
+========================================================================
+
+CE QUE ÇA CHANGE
+  Sans cette activation, vos essais restent sur votre ordinateur
+  (« mode démonstration »). Le site fonctionne, mais vos modifications ne
+  sont pas visibles sur les autres ordinateurs ni sur les téléphones.
+  Après les 3 étapes ci-dessous, chaque clic sur le bouton vert
+  « PUBLIER LES MODIFICATIONS » met le site à jour pour TOUT LE MONDE,
+  instantanément.
+
+
+--------------------------------------------------------------------
+ÉTAPE 1 — CRÉER LE COFFRE-FORT GRATUIT (5 minutes)
+--------------------------------------------------------------------
+  1. Ouvrez https://console.firebase.google.com dans votre navigateur.
+  2. Connectez-vous avec votre compte Google (celui de l'institut).
+  3. Cliquez sur « Créer un projet ».
+     • Nom du projet : technolab-ista   (ou ce que vous voulez)
+     • Désactivez Google Analytics si on vous le propose → « Créer ».
+  4. Dans le menu de gauche, cliquez sur « Créer » (ou l'icône </>)
+     pour ajouter une application, choisissez « Web ».
+     • Surnom : site   → « Enregistrer l'application ».
+  5. Un cadre s'affiche avec du texte qui ressemble à ceci :
+
+        const firebaseConfig = {
+          apiKey: "AIzaSy...",
+          authDomain: "technolab-ista.firebaseapp.com",
+          projectId: "technolab-ista",
+          storageBucket: "technolab-ista.appspot.com",
+          messagingSenderId: "1234567890",
+          appId: "1:1234567890:web:abcdef"
+        };
+
+     ➜ Copiez tout ce cadre (Ctrl+C). C'est votre « code de configuration ».
+
+
+--------------------------------------------------------------------
+ÉTAPE 2 — LE COLLER DANS LE SITE (1 minute)
+--------------------------------------------------------------------
+  Ouvrez le fichier index.html avec le Bloc-notes (Windows) ou TextEdit
+  (Mac) — ou n'importe quel éditeur de texte, jamais Word.
+
+  Appuyez sur Ctrl+F (Cmd+F sur Mac) et cherchez :
+
+        apiKey:
+
+  Vous tomberez sur ce passage (au tout début de la partie
+  « ÉDITEUR VISUEL », facile à repérer) :
+
+        var CLOUD = W.ISTA_CLOUD_CONFIG || {
+          apiKey: "",
+          authDomain: "",
+          projectId: "",
+          storageBucket: "",
+          messagingSenderId: "",
+          appId: "",
+          collection: "ista",
+          ...
+        };
+
+  Remplacez les guillemets vides par les valeurs du cadre Firebase.
+  Exemple :  apiKey: "",     devient     apiKey: "AIzaSy...",
+
+  ➜ Les 6 lignes à remplir : apiKey, authDomain, projectId,
+    storageBucket, messagingSenderId, appId.
+  ➜ Laissez « collection: "ista" » tel quel.
+  ➜ Enregistrez le fichier. C'est fini pour cette étape.
+
+
+--------------------------------------------------------------------
+ÉTAPE 3 — AUTORISER LA PUBLICATION ET ACTIVER LES PHOTOS (4 minutes)
+--------------------------------------------------------------------
+  3a. Créer votre code d'accès
+      • Menu « Authentication » → « Commencer » → onglet
+        « Sign-in method » → activez « Adresse e-mail/Mot de passe ».
+      • Onglet « Users » → « Ajouter un utilisateur ».
+        Mettez n'importe quoi comme adresse (ex. : pin-1@ista.local)
+        et un mot de passe simple et long.
+      ⚠ Important : le site crée automatiquement le compte à la
+        première connexion, à condition que la règle de l'étape 3b
+        soit en place. Vous pouvez donc aussi sauter cette sous-étape
+        et simplement utiliser votre code dès maintenant.
+
+  3b. Autoriser la lecture/écriture (menu « Firestore Database »)
+      • « Créer une base de données » → emplacement « eur3 (Europe) »
+        → « Démarrer en mode production ».
+      • Onglet « Règles » → collez exactement ceci → « Publier » :
+
+        rules_version = '2';
+        service cloud.firestore {
+          match /databases/{database}/documents {
+            match /ista/{document=**} {
+              allow read: if true;
+              allow write: if request.auth != null;
+            }
+          }
+        }
+
+      (Lecture pour tous les visiteurs · écriture réservée à vous.)
+
+  3c. Activer les photos (menu « Storage »)
+      • « Commencer » → suivre l'assistant (une carte bancaire n'est
+        PAS nécessaire pour l'offre gratuite).
+      • Onglet « Règles » → collez ceci → « Publier » :
+
+        rules_version = '2';
+        service firebase.storage {
+          match /b/{bucket}/o {
+            match /{allPaths=**} {
+              allow read: if true;
+              allow write: if request.auth != null;
+            }
+          }
+        }
+
+      ➜ Alternative sans Firebase Storage (Cloudinary, gratuit) :
+        créez un compte sur cloudinary.com, puis dans le fichier
+        index.html complétez :
+          cloudinary: { cloudName: "votre-identifiant", preset: "mon_preset" }
+        (le « preset » se crée dans Cloudinary > Settings > Upload >
+        « Add upload preset » → Signing Mode : Unsigned).
+
+
+--------------------------------------------------------------------
+COMMENT TRAVAILLER ENSUITE (tous les jours)
+--------------------------------------------------------------------
+  1. Ouvrez le site puis #admin-pro
+        (ou appuyez sur Ctrl + Maj + A depuis n'importe quelle page)
+  2. Cliquez « Se connecter » et saisissez votre code d'accès.
+  3. Cliquez sur un texte → tapez → cliquez ailleurs : c'est modifié.
+     Survolez une photo → bouton « 🖼 Changer l'image ».
+     Boutons « + Ajouter une photo / un service / une actualité ».
+     Menu en haut à gauche pour changer de page.
+  4. Cliquez sur le bouton vert « PUBLIER LES MODIFICATIONS ».
+     Le message « Vos modifications sont en ligne pour tout le monde ! »
+     confirme que c'est fait.
+  5. En cas d'erreur : bouton « ↶ Annuler » (ou « Recharger depuis le
+     cloud » dans « Mon compte »).
+
+
+--------------------------------------------------------------------
+DEUX INTERFACES, DEUX ANCRES (à retenir)
+--------------------------------------------------------------------
+  • #admin-pro  (ou Ctrl + Maj + A) → MODE ÉDITION VISUELLE : c'est celle
+    qu'il faut utiliser au quotidien (cliquer sur les textes, changer les
+    photos, publier). Simple, sans code.
+
+  • #console    → CONSOLE AVANCÉE (Supabase) : l'ancien outil, conservé
+    pour le dépannage et les réglages techniques (thème, SEO, médias,
+    historique). On peut aussi l'ouvrir depuis « Mon compte » > bouton
+    « Ouvrir la console avancée ». Vous pouvez l'ignorer complètement.
+
+  • #admin      → toute première console (historique), également conservée.
+
+
+--------------------------------------------------------------------
+BON À SAVOIR
+--------------------------------------------------------------------
+  • Vous n'avez rien à installer : le site charge Firebase tout seul.
+  • Si internet est coupé, le site continue d'afficher la dernière
+    version enregistrée dans le fichier (aucune page blanche).
+  • Les photos sont compressées automatiquement et hébergées en ligne :
+    elles ne sont jamais stockées dans le navigateur du visiteur.
+  • Gratuit : l'offre « Spark » de Firebase suffit largement pour un
+    site d'institut (50 000 lectures/jour, 5 Go de photos).
+  • Tout est réversible : effacez les 6 valeurs de configuration et le
+    site repasse en mode démonstration.
+========================================================================

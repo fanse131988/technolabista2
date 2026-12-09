@@ -1,0 +1,115 @@
+========================================================================
+  TechnoLAB-ISTA — METTRE LE SITE EN LIGNE ET LE MODIFIER
+  Guide simple : aucune ligne de code, aucun compte à créer ailleurs
+========================================================================
+
+CE QUE CONTIENT LE DOSSIER
+  index.html                    le site complet (1 seul fichier)
+  netlify.toml                  réglages Netlify (déjà prêts)
+  package.json                  dépendance automatique de Netlify
+  netlify/functions/site-data.js   la « mémoire » du site (textes + photos)
+  netlify/functions/_lib/store.js  rangement des données (Netlify Blobs)
+  serveur-local.js              pour travailler sur votre ordinateur
+  sync.js / apply.js / router.js / visual_editor.js   code, déjà intégré
+  GUIDE-DEPLOIEMENT.txt         ce fichier
+  LISEZ-MOI.txt                 présentation générale
+
+
+--------------------------------------------------------------------
+1. METTRE LE SITE EN LIGNE (une seule fois, 5 minutes)
+--------------------------------------------------------------------
+  a) Allez sur https://app.netlify.com et connectez-vous (compte gratuit).
+  b) Cliquez sur « Add new site » → « Deploy manually ».
+  c) Glissez TOUT LE CONTENU de ce dossier dans la zone indiquée
+     (le fichier index.html doit être à la racine, pas dans un sous-dossier).
+  d) Netlify vous donne une adresse, du type :
+        https://technolabista.netlify.app
+     C'est votre site public, accessible par tous et sur téléphone.
+
+  ➜ Dans « Site configuration » → « Domain management », vous pouvez
+    brancher votre nom de domaine (technolab-ista.net) si vous le souhaitez.
+
+
+--------------------------------------------------------------------
+2. MODIFIER LE SITE (au quotidien)
+--------------------------------------------------------------------
+  a) Ouvrez       https://votre-site.netlify.app/#admin-pro
+     (ou appuyez sur Ctrl + Maj + A depuis n'importe quelle page, ou
+      cliquez sur le petit bouton « Modifier le site » en bas à droite)
+  b) Une console s'ouvre : menu à gauche, formulaires à droite.
+     • Annonces « À la une » : liste avec ▲ ▼ Modifier Supprimer ;
+       la première de la liste s'affiche en grand sur l'accueil.
+     • Actualités, Services & prix, Agenda : mêmes listes simples.
+     • Photos : vos images apparaissent en vraies vignettes ; ajoutez,
+       remplacez, réordonnez ou supprimez en un clic.
+     • Vidéos : collez simplement le lien YouTube, la vignette et le
+       lecteur se font automatiquement (ajout et modification).
+     • Rubriques : créez vos propres sections (titre, texte, photo) et
+       choisissez les pages où elles apparaissent.
+     • Textes des pages : choisissez la page, puis modifiez chaque
+       texte dans son champ (aucun clic sur le site n'est nécessaire).
+     • Coordonnées : téléphone, e-mail, adresse, horaires.
+  c) Cliquez sur le bouton vert « ENREGISTRER ET PUBLIER PARTOUT ».
+     La première fois, choisissez votre mot de passe (4 caractères
+     minimum) : il est mémorisé, aucun compte à créer.
+     Le message « Vos modifications sont en ligne pour tout le monde ! »
+     confirme la publication sur tous les navigateurs et téléphones.
+  d) Fermez l'onglet : rien ne reste ouvert pour les visiteurs.
+
+  Pour les retouches rapides directement sur la page, un bouton
+  « Ouvrir l'édition sur la page » (ou l'adresse …/#editeur) permet de
+  cliquer sur un texte, comme avant.
+
+  En cas d'erreur : « Annuler » dans le formulaire, ou quitter sans
+  publier (les modifications ne partent qu'au moment du bouton vert).
+
+
+--------------------------------------------------------------------
+3. TRAVAILLER SUR VOTRE ORDINATEUR (facultatif)
+--------------------------------------------------------------------
+  Ouvrez un terminal dans ce dossier et tapez :
+
+        node serveur-local.js
+
+  Puis ouvrez  http://localhost:8080  (et  http://localhost:8080/#admin-pro).
+  C'est exactement le même fonctionnement qu'en ligne : ce que vous
+  publiez ici est visible sur les autres appareils du même réseau
+  (ouvrez http://votre-adresse-ip:8080 depuis un téléphone).
+
+  Ouvrir simplement index.html par double-clic fonctionne aussi : le
+  site s'affiche normalement ; les modifications restent alors sur cet
+  ordinateur et le bouton « Enregistrer la mise à jour » produit un
+  fichier à conserver.
+
+  Rien n'est à installer pour l'option 1 et 2 : le serveur local n'est
+  utile que pour l'option 3 (Node.js suffit, aucune bibliothèque).
+
+
+--------------------------------------------------------------------
+4. QUESTIONS FRÉQUENTES
+--------------------------------------------------------------------
+  • « Où sont rangées mes modifications ? »
+    Dans la fonction netlify/functions/site-data.js, via Netlify Blobs :
+    c'est inclus dans l'offre gratuite, sans configuration.
+
+  • « Et si j'oublie mon mot de passe ? »
+    Netlify → « Blobs » → magasin « technolab-ista » → supprimez la clé
+    site-data.json, puis rouvrez #admin-pro : vous pourrez en choisir un
+    nouveau. (Vos textes publiés seront à republier.)
+
+  • « Je veux imposer le mot de passe depuis Netlify »
+    Site configuration → Environment variables → ajoutez
+    SITE_ADMIN_PASSWORD = votre mot de passe.
+
+  • « Les photos sont-elles stockées dans mon navigateur ? »
+    Non. Elles sont compressées (max 1600 px) puis rangées sur le
+    serveur, avec les données du site.
+
+  • « Une ancienne version du site reste affichée ? »
+    Videz le cache (Ctrl + F5) ou vérifiez que vous avez bien publié :
+    le numéro de version s'affiche dans « Mon compte ».
+
+  • « Le site marche-t-il sans internet ? »
+    Oui pour l'affichage : les textes et photos d'origine sont écrits
+    dans le fichier index.html. La publication, elle, demande internet.
+========================================================================
