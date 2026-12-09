@@ -1,16 +1,65 @@
-Paquet livré le 16 novembre 2026 — TechnoLAB-ISTA
+================================================================
+  TECHNOLAB-ISTA — SITE OFFICIEL (version du 16 novembre 2026)
+  Nouveautés de cette version : NAVIGATION MOBILE
+================================================================
 
-Fichier : technolab-ista-site-16nov2026.zip  (6 567 329 octets ≈ 6,3 Mo)
-md5     : bc424298e157ac0807019b89821d12d9
-Dossier : technolab-ista-site/  (33 fichiers)
+CE QUI A ÉTÉ CORRIGÉ / AJOUTÉ
+----------------------------------------------------------------
+1. SOUS-RUBRIQUES SUR TÉLÉPHONE  (le bug signalé)
+   Le bouton « burger » (les 3 traits, en haut à droite) ouvre un
+   tiroir où CHAQUE RUBRIQUE est maintenant un ACCORDÉON :
+      Présentation      -> 5 sous-rubriques
+      Formations        -> 7 sous-rubriques
+      International     -> 8 sous-rubriques
+      Vie étudiante     -> 5 sous-rubriques
+      Actualités        -> 4 sous-rubriques
+   Soit 29 sous-rubriques au total, toutes cliquables.
+   + 3 accès directs : Accueil / ISTA Online / Écrivez-nous.
 
-Contient :
-  index.html ...................... 7 564 016 octets (md5 f5db0326c2a5)
-  fiche-formations.html + .pdf ..... fiche Licence Pro & Cycle DUT
-  frais-conditions.html + .pdf ..... Frais & conditions
-  agrements-confidentialite.html + .pdf
-  + console d'administration et fichiers de déploiement
+2. BARRE D'ICÔNES EN BAS DE PAGE (iPhone & Android)
+   5 boutons fixes en bas de l'écran :
+      Accueil | Formations | Campus | Actualités | Contact
+   L'icône de la page affichée est surlignée en or.
+   La barre respecte l'encoche et la barre gestuelle de l'iPhone
+   (safe-area) et disparaît automatiquement sur ordinateur.
 
-À vérifier après décompression :
-  la section « Nos Domaines de Formation » doit apparaître
-  juste sous la bannière de la page d'accueil.
+3. COMPATIBILITÉ NAVIGATEURS
+   Testé sans aucune erreur sur les 3 moteurs de rendu :
+      - Blink  : Chrome, Edge, Opera, Brave, Samsung Internet, Android
+      - Gecko  : Firefox (ordinateur & Android)
+      - WebKit : Safari (iPhone, iPad, Mac)
+   Les accordéons utilisent <details>/<summary> : ils fonctionnent
+   même si le JavaScript est désactivé.
+   Écrans testés : 320 px (petits téléphones), 390 px (iPhone),
+   1400 px (ordinateur).
+
+COMMENT VÉRIFIER EN 30 SECONDES
+----------------------------------------------------------------
+Sur téléphone : ouvrir le site, toucher les 3 traits en haut à
+droite, puis toucher « Formations » : les 7 sous-rubriques
+apparaissent. Toucher « Licence Pro » : la page s'ouvre et le
+tiroir se referme. Les 5 icônes du bas sont toujours visibles.
+
+REPÈRES TECHNIQUES (pour vérifier que le fichier est le bon)
+----------------------------------------------------------------
+Fichier        : index.html
+Taille         : 7 610 530 octets
+Empreinte MD5  : 8a252788df217ce8430077cabf274744
+Copies         : 4 exemplaires rigoureusement identiques
+
+MD5 complet : à obtenir avec la commande
+   md5sum index.html          (Linux / macOS)
+   certutil -hashfile index.html MD5   (Windows)
+Le début doit être 8a252788df21 et la fin cabf274744.
+
+OUVRIR LE SITE
+----------------------------------------------------------------
+Double-cliquer sur index.html (aucune installation nécessaire).
+Le site fonctionne 100 % hors ligne, sauf :
+   - la carte Google (onglet « Carte Google ») qui demande Internet,
+   - les liens externes (ISTA Online, partenaires, PDF).
+
+================================================================
+  TechnoLAB-ISTA — Institut Supérieur de Technologies Appliquées
+  ACI 2000, Av. Cheick Zayed, Bamako, Mali — +223 20 29 01 54
+================================================================
